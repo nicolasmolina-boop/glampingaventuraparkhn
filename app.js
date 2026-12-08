@@ -1,5 +1,5 @@
 /* Prototype configuration: leave empty until Nicolás confirms the business number. */
-const SITE_CONFIG = Object.freeze({whatsappNumber: '',openingDate: '2026-12-12'});
+const SITE_CONFIG = Object.freeze({whatsappNumber: '50497655779',openingDate: '2026-12-12'});
 const PACKAGES = Object.freeze({noche:'Noche en los árboles',suave:'Aventura suave',extrema:'Aventura extrema',orientacion:'Quiero orientación sobre la experiencia'});
 function localDate(date=new Date()) {
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Tegucigalpa',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(part=>[part.type,part.value]));
