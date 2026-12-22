@@ -14,7 +14,7 @@ function validateInquiry(data,today=localDate()) {
   if(!Object.hasOwn(PACKAGES,data.package)) errors.push('Elige una de las experiencias disponibles en la propuesta.');
   if(!validISODate(data.arrival)) errors.push('Indica una fecha de llegada válida.');
   else if(data.arrival<today) errors.push('La llegada deseada no puede estar en el pasado.');
-  else if(data.arrival<SITE_CONFIG.openingDate) errors.push('La llegada debe ser a partir de la apertura oficial, el 12 de diciembre de 2026.');
+  else if(data.arrival<SITE_CONFIG.openingDate) errors.push('La fecha de llegada no puede ser anterior a hoy.');
   if(!validISODate(data.departure)) errors.push('Indica una fecha de salida válida.');
   else if(validISODate(data.arrival)&&data.departure<=data.arrival) errors.push('La salida debe ser posterior a la llegada.');
   const people=Number(data.people);
@@ -26,7 +26,7 @@ function validateInquiry(data,today=localDate()) {
 }
 function buildInquiry(data) {
   const people=Number(data.people);
-  return `Hola, me interesa Glamping Aventura Park.\n\nSoy ${String(data.name).trim()}.\nExperiencia: ${PACKAGES[data.package]}.\nLlegada deseada: ${formattedDate(data.arrival)}.\nSalida deseada: ${formattedDate(data.departure)}.\nPersonas: ${people}.${people>3?'\nEs una consulta de grupo; necesito orientación sobre las unidades.':''}${String(data.comments??'').trim()?'\n\nMis comentarios: '+String(data.comments).trim():''}\n\nEntiendo que la apertura oficial es el 12 de diciembre de 2026 y que las fechas solicitadas dependen de disponibilidad y confirmación del equipo. Solicito información; no he realizado una reserva ni un pago.`;
+  return `Hola, me interesa Glamping Aventura Park.\n\nSoy ${String(data.name).trim()}.\nExperiencia: ${PACKAGES[data.package]}.\nLlegada deseada: ${formattedDate(data.arrival)}.\nSalida deseada: ${formattedDate(data.departure)}.\nPersonas: ${people}.${people>3?'\nEs una consulta de grupo; necesito orientación sobre las unidades.':''}${String(data.comments??'').trim()?'\n\nMis comentarios: '+String(data.comments).trim():''}\n\nEntiendo que las fechas solicitadas dependen de disponibilidad y confirmación del equipo. Solicito información; no he realizado una reserva ni un pago.`;
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={validateInquiry,buildInquiry,validISODate,localDate,minimumArrival};
 if(typeof document!=='undefined'){
